@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import ClientLayout from './components/ClientLayout';
-import { RequireAuth } from './components/RouteGuards';
+import { AdminRoute, RequireAuth } from './components/RouteGuards';
 import ScrollToTop from './components/ScrollToTop';
 import BookingSuccessPage from './pages/BookingSuccessPage';
 import CheckoutPage from './pages/CheckoutPage';
@@ -11,6 +11,9 @@ import ProfilePage from './pages/ProfilePage';
 import RegisterPage from './pages/RegisterPage';
 import RoomDetailPage from './pages/RoomDetailPage';
 import RoomsPage from './pages/RoomsPage';
+import AdminBookings from './pages/admin/AdminBookings';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminLayout from './pages/admin/AdminLayout';
 
 export default function App() {
   return (
@@ -34,6 +37,18 @@ export default function App() {
             }
           />
           <Route path="*" element={<NotFoundPage />} />
+        </Route>
+
+        <Route
+          path="/admin"
+          element={
+            <AdminRoute>
+              <AdminLayout />
+            </AdminRoute>
+          }
+        >
+          <Route index element={<AdminDashboard />} />
+          <Route path="bookings" element={<AdminBookings />} />
         </Route>
       </Routes>
     </BrowserRouter>
