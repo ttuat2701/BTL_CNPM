@@ -14,6 +14,8 @@ import RoomsPage from './pages/RoomsPage';
 import AdminBookings from './pages/admin/AdminBookings';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminLayout from './pages/admin/AdminLayout';
+import AdminReviews from './pages/admin/AdminReviews';
+import AdminRooms from './pages/admin/AdminRooms';
 
 export default function App() {
   return (
@@ -48,7 +50,9 @@ export default function App() {
           }
         >
           <Route index element={<AdminDashboard />} />
+          <Route path="rooms" element={<AdminRooms />} />
           <Route path="bookings" element={<AdminBookings />} />
+          <Route path="reviews" element={<AdminReviews />} />
         </Route>
       </Routes>
     </BrowserRouter>
