@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import ClientLayout from './components/ClientLayout';
 import { AdminRoute, RequireAuth } from './components/RouteGuards';
 import ScrollToTop from './components/ScrollToTop';
@@ -12,10 +12,12 @@ import RegisterPage from './pages/RegisterPage';
 import RoomDetailPage from './pages/RoomDetailPage';
 import RoomsPage from './pages/RoomsPage';
 import AdminBookings from './pages/admin/AdminBookings';
+import AdminCustomers from './pages/admin/AdminCustomers';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminLayout from './pages/admin/AdminLayout';
 import AdminReviews from './pages/admin/AdminReviews';
 import AdminRooms from './pages/admin/AdminRooms';
+import AdminVouchers from './pages/admin/AdminVouchers';
 
 export default function App() {
   return (
@@ -52,7 +54,10 @@ export default function App() {
           <Route index element={<AdminDashboard />} />
           <Route path="rooms" element={<AdminRooms />} />
           <Route path="bookings" element={<AdminBookings />} />
+          <Route path="customers" element={<AdminCustomers />} />
+          <Route path="vouchers" element={<AdminVouchers />} />
           <Route path="reviews" element={<AdminReviews />} />
+          <Route path="*" element={<Navigate to="/admin" replace />} />
         </Route>
       </Routes>
     </BrowserRouter>
